@@ -1,0 +1,24 @@
+--- a/runtime/chipset/chipset.cpp
++++ b/runtime/chipset/chipset.cpp
+@@ -328,10 +328,18 @@
+             audio.location = combine_pointer(regs_[(reg::AUD0LCH + channel * 16) >> 1],
+                                              regs_[(reg::AUD0LCL + channel * 16) >> 1]);
+             break;
+-        case 4: audio.length = value ? value : 1; break;
++        case 4: audio.length = value; break;
+         case 6: audio.period = value ? value : 1; break;
+-        case 8: audio.volume = value & 0x7f; break;
+-        case 10: audio.sample = value; break;
++        case 8: audio.volume = std::min<u16>(value & 0x7f, 64); break;
++        case 10:
++            audio.sample = value;
++            if (!audio.dma_on) {
++                audio.manual = true;
++                audio.low_byte_next = false;
++                audio.counter = audio.period;
++                raise_interrupt(static_cast<u16>(INTF_AUD0 << channel));
++            }
++            break;
+         default: break;
+         }
+         return;

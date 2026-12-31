@@ -1,0 +1,80 @@
+--- a/runtime/chipset/state.cpp
++++ b/runtime/chipset/state.cpp
+@@ -16,7 +16,7 @@
+ namespace {
+ 
+ constexpr u32 kMagic = 0x41524353;   // "ARCS"
+-constexpr u32 kVersion = 1;
++constexpr u32 kVersion = 2;
+ 
+ void put32(std::FILE* f, u32 value) {
+     const u8 bytes[4] = {static_cast<u8>(value >> 24), static_cast<u8>(value >> 16),
+@@ -56,6 +56,19 @@
+     for (const Sprite& s : sprites_) put32(f, s.pointer);
+     put32(f, vpos_);
+     put32(f, hpos_);
++    for (const AudioChannel& a : audio_) {
++        for (u32 value : {a.location, a.pointer, static_cast<u32>(a.length),
++                          a.words_left, static_cast<u32>(a.period),
++                          static_cast<u32>(a.volume), static_cast<u32>(a.counter),
++                          static_cast<u32>(a.sample), static_cast<u32>(a.dma_on),
++                          static_cast<u32>(static_cast<u8>(a.output)),
++                          static_cast<u32>(a.low_byte_next), static_cast<u32>(a.manual)})
++            put32(f, value);
++    }
++    put32(f, audio_phase_);
++    put32(f, static_cast<u32>(audio_sum_left_));
++    put32(f, static_cast<u32>(audio_sum_right_));
++    put32(f, audio_mix_clocks_);
+ 
+     const bool ok = std::ferror(f) == 0;
+     std::fclose(f);
+@@ -68,7 +81,7 @@
+ 
+     u32 magic = 0, version = 0;
+     if (!get32(f, magic) || !get32(f, version) || magic != kMagic ||
+-        version != kVersion) {
++        (version != 1 && version != kVersion)) {
+         std::fclose(f);
+         return false;
+     }
+@@ -97,6 +110,39 @@
+     if (!get32(f, vpos_)) { std::fclose(f); return false; }
+     if (!get32(f, hpos_)) { std::fclose(f); return false; }
+ 
++    if (version >= 2) {
++        for (AudioChannel& a : audio_) {
++            u32 fields[12];
++            for (u32& field : fields) {
++                if (!get32(f, field)) { std::fclose(f); return false; }
++            }
++            a.location = fields[0]; a.pointer = fields[1];
++            a.length = static_cast<u16>(fields[2]); a.words_left = fields[3];
++            a.period = static_cast<u16>(fields[4]); a.volume = static_cast<u16>(fields[5]);
++            a.counter = static_cast<s32>(fields[6]); a.sample = static_cast<u16>(fields[7]);
++            a.dma_on = fields[8] != 0; a.output = static_cast<s8>(fields[9]);
++            a.low_byte_next = fields[10] != 0; a.manual = fields[11] != 0;
++        }
++        u32 left, right;
++        if (!get32(f, audio_phase_) || !get32(f, left) ||
++            !get32(f, right) || !get32(f, audio_mix_clocks_)) {
++            std::fclose(f); return false;
++        }
++        audio_sum_left_ = static_cast<s32>(left);
++        audio_sum_right_ = static_cast<s32>(right);
++    } else {
++        audio_ = {};
++        for (u32 i = 0; i < 4; ++i) {
++            const u32 base = reg::AUD0LCH + 16 * i;
++            audio_[i].location = ((static_cast<u32>(regs_[base >> 1]) << 16) |
++                                   regs_[(base + 2) >> 1]) & 0x1ffffe;
++            audio_[i].length = regs_[(base + 4) >> 1];
++            audio_[i].period = regs_[(base + 6) >> 1];
++            audio_[i].volume = regs_[(base + 8) >> 1] > 64 ? 64 : regs_[(base + 8) >> 1];
++        }
++        audio_phase_ = audio_mix_clocks_ = 0;
++        audio_sum_left_ = audio_sum_right_ = 0;
++    }
+     std::fclose(f);
+ 
+     // Bring the derived state in line with the registers just restored.

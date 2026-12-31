@@ -1,0 +1,28 @@
+{
+  "linux": {
+    "archive": "virus-linux-smooth-hd.zip",
+    "sha256": "83f7ad058c7869408be2346f514d0098c3b88a595cb8981f941c8ee13646cb31",
+    "binary_sha256": "cc4223aef3f8dfab098c77008a7538f27cf11cf4bf53bdd67cf38d7956e969e1",
+    "interpreter_linked": false,
+    "native_resume_entries": 13455,
+    "render_modes": [
+      "original",
+      "hd"
+    ],
+    "hd_distance_tiles": 76,
+    "hd_smoothing": true
+  },
+  "windows": {
+    "archive": "virus-windows-smooth-hd.zip",
+    "sha256": "6788a9b8c6f7f84f01bcd9bededaa95c5cb2190b598c05d3e61a5679e4a6876a",
+    "binary_sha256": "2904bd2acbd6cc2951ab44b4743c1491855a81f2beb12c322594f812e6e07ed5",
+    "interpreter_linked": false,
+    "native_resume_entries": 13455,
+    "render_modes": [
+      "original",
+      "hd"
+    ],
+    "hd_distance_tiles": 76,
+    "hd_smoothing": true
+  }
+}

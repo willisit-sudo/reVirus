@@ -1,0 +1,42 @@
+[
+  {
+    "path": "include/amiga_recomp/chipset.hpp",
+    "patch": "include__amiga_recomp__chipset.hpp.patch",
+    "before_sha256": "f4f031596ff3f21a5b50298609a15877c6d02ddde79199472469e6c1951320ee",
+    "after_sha256": "e738a04fede95b34eccb410092b14178bee8cc7a281211e96934ab6c75bd3c25"
+  },
+  {
+    "path": "include/amiga_recomp/platform.hpp",
+    "patch": "include__amiga_recomp__platform.hpp.patch",
+    "before_sha256": "c834fc9d08eed926fa68cba5db6d366dd2a3fb970d88462e9cd42b8d42b2a1ec",
+    "after_sha256": "0cab123acd2320c5911ff2a7eb79faefbb1580a2c3301c6d2260eb7232758d36",
+    "upgrade_sha256": "e5e4a1a2bf49d4859dc40802db038cf750299bac8673e25e57959d106f0bd137",
+    "upgrade_patch": "upgrade__include__amiga_recomp__platform.hpp.patch"
+  },
+  {
+    "path": "runtime/chipset/chipset.cpp",
+    "patch": "runtime__chipset__chipset.cpp.patch",
+    "before_sha256": "9e95e28cb18ce05d4116f3a9f09de2a308ec44ae8059a606124f500892991790",
+    "after_sha256": "83e345a0e713bbdb57cedf7fffd848cf42f8136bb88da353861ac75df9063a92"
+  },
+  {
+    "path": "runtime/chipset/paula.cpp",
+    "patch": "runtime__chipset__paula.cpp.patch",
+    "before_sha256": "ac89d2b38efe6813eb4ddeef7f2bc029b3246cc88fb1aebcb878e4bf08555185",
+    "after_sha256": "63e8e429b9b6908c1d7c93243beb7a95feec527a3d6aacf355f28bfda5624baf"
+  },
+  {
+    "path": "runtime/chipset/state.cpp",
+    "patch": "runtime__chipset__state.cpp.patch",
+    "before_sha256": "890a8bf7c4324608e3f8b203ccb2e2905072f8eb21295a01013f2f8ad02f04ea",
+    "after_sha256": "10580ef7b8ccbcdc242de5425ecc5c5e172b36d5ce8c827395f96b020a07c783"
+  },
+  {
+    "path": "runtime/platform/sdl_platform.cpp",
+    "patch": "runtime__platform__sdl_platform.cpp.patch",
+    "before_sha256": "a93a3bcd56ad85f34190abebfe36aa9fe6c33cfa5824168886b046bfb0ff331f",
+    "after_sha256": "fc72d364486052d815361613d05a58c588d2eb2397786ee12ac468fa4b12950d",
+    "upgrade_sha256": "6ce86f1fd4d062d417ed83ada622275f84a33a793fea4cf68b49eeff378dc3d9",
+    "upgrade_patch": "upgrade__runtime__platform__sdl_platform.cpp.patch"
+  }
+]

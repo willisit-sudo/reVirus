@@ -1,0 +1,12 @@
+# Frame, event, raw key/state or mouse dx dy left right.
+100 key 0x40 1
+102 key 0x40 0
+200 mouse 0 0 1 0
+350 mouse 5 0 1 0
+500 mouse -5 -3 1 1
+700 mouse 0 3 1 0
+900 mouse 0 0 0 0
+1500 key 0x40 1
+1502 key 0x40 0
+1600 mouse 0 0 1 1
+1800 mouse 0 0 0 0

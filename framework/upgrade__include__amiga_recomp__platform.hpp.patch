@@ -1,0 +1,20 @@
+--- a/include/amiga_recomp/platform.hpp
++++ b/include/amiga_recomp/platform.hpp
+@@ -7,6 +7,7 @@
+ // deterministic and testable without one.
+ #pragma once
+ 
++#include <functional>
+ #include <memory>
+ #include <string>
+ 
+@@ -24,6 +25,9 @@
+     // wide as it is tall on a 4:3 display; the framebuffer already holds two
+     // columns per lores pixel, so this corrects the remainder.
+     float pixel_aspect = 1.0667f;
++    // Optional per-port rendering at the aspect-fitted drawable size.
++    std::function<const Framebuffer&(const Framebuffer&, int, int)> render;
++    std::function<void()> toggle_render;
+ };
+ 
+ class Platform {

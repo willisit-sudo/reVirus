@@ -1,0 +1,124 @@
+--- a/runtime/platform/sdl_platform.cpp
++++ b/runtime/platform/sdl_platform.cpp
+@@ -151,6 +151,7 @@
+ 
+     ~SdlPlatform() override {
+         for (SDL_GameController* pad : pads_) SDL_GameControllerClose(pad);
++        if (audio_device_) SDL_CloseAudioDevice(audio_device_);
+         if (texture_) SDL_DestroyTexture(texture_);
+         if (renderer_) SDL_DestroyRenderer(renderer_);
+         if (window_) SDL_DestroyWindow(window_);
+@@ -171,6 +172,16 @@
+             }
+         }
+         initialised_ = true;
++        if (SDL_InitSubSystem(SDL_INIT_AUDIO) == 0) {
++            SDL_AudioSpec wanted{};
++            wanted.freq = 48000;
++            wanted.format = AUDIO_S16SYS;
++            wanted.channels = 2;
++            wanted.samples = 1024;
++            audio_device_ = SDL_OpenAudioDevice(nullptr, 0, &wanted, nullptr, 0);
++        }
++        if (!audio_device_)
++            std::fprintf(stderr, "[audio] output unavailable: %s\n", SDL_GetError());
+ 
+         for (int i = 0; i < SDL_NumJoysticks(); ++i) open_pad(i);
+ 
+@@ -200,32 +211,30 @@
+         return true;
+     }
+ 
++    void queue_audio(const s16* samples, std::size_t frames) override {
++        if (!audio_device_ || frames == 0) return;
++        // A stalled host device must not accumulate seconds of stale sound.
++        constexpr Uint32 max_queued_bytes = 48000 * 2 * sizeof(s16) / 4;
++        if (SDL_GetQueuedAudioSize(audio_device_) > max_queued_bytes)
++            SDL_ClearQueuedAudio(audio_device_);
++        if (SDL_QueueAudio(audio_device_, samples,
++                           static_cast<Uint32>(frames * 2 * sizeof(s16))) != 0) {
++            std::fprintf(stderr, "[audio] queue failed: %s\n", SDL_GetError());
++            SDL_CloseAudioDevice(audio_device_);
++            audio_device_ = 0;
++            return;
++        }
++        SDL_PauseAudioDevice(audio_device_, 0);
++    }
++
+     void present(const Framebuffer& frame) override {
+         if (!renderer_ || frame.width == 0 || frame.height == 0) return;
+ 
+-        if (!texture_ || texture_width_ != frame.width ||
+-            texture_height_ != frame.height) {
+-            if (texture_) SDL_DestroyTexture(texture_);
+-            texture_ = SDL_CreateTexture(renderer_, SDL_PIXELFORMAT_ARGB8888,
+-                                         SDL_TEXTUREACCESS_STREAMING,
+-                                         static_cast<int>(frame.width),
+-                                         static_cast<int>(frame.height));
+-            texture_width_ = frame.width;
+-            texture_height_ = frame.height;
+-            if (!sized_window_ && texture_) {
+-                sized_window_ = true;
+-                SDL_SetWindowSize(
+-                    window_,
+-                    static_cast<int>(frame.width * config_.scale / 2 *
+-                                     static_cast<unsigned>(config_.pixel_aspect * 2)),
+-                    static_cast<int>(frame.height * config_.scale));
+-            }
+-        }
+-        if (!texture_) return;
+-
+-        SDL_UpdateTexture(texture_, nullptr, frame.pixels.data(),
+-                          static_cast<int>(frame.width * sizeof(u32)));
+-
++        if (!sized_window_) {
++            sized_window_ = true;
++            SDL_SetWindowSize(window_, static_cast<int>(frame.width * config_.scale * 0.5f * config_.pixel_aspect),
++                              static_cast<int>(frame.height * config_.scale));
++        }
+         int window_w = 0, window_h = 0;
+         SDL_GetRendererOutputSize(renderer_, &window_w, &window_h);
+ 
+@@ -244,6 +253,23 @@
+         destination.h = static_cast<int>(content_h * scale);
+         destination.x = (window_w - destination.w) / 2;
+         destination.y = (window_h - destination.h) / 2;
++
++        if (destination.w <= 0 || destination.h <= 0) return;
++        const auto& image = config_.render ? config_.render(frame, destination.w, destination.h) : frame;
++        if (!texture_ || texture_width_ != image.width ||
++            texture_height_ != image.height) {
++            if (texture_) SDL_DestroyTexture(texture_);
++            texture_ = SDL_CreateTexture(renderer_, SDL_PIXELFORMAT_ARGB8888,
++                                         SDL_TEXTUREACCESS_STREAMING,
++                                         static_cast<int>(image.width),
++                                         static_cast<int>(image.height));
++            texture_width_ = image.width;
++            texture_height_ = image.height;
++        }
++        if (!texture_) return;
++
++        SDL_UpdateTexture(texture_, nullptr, image.pixels.data(),
++                          static_cast<int>(image.width * sizeof(u32)));
+ 
+         SDL_SetRenderDrawColor(renderer_, 0, 0, 0, 255);
+         SDL_RenderClear(renderer_);
+@@ -280,6 +306,10 @@
+                 case SDL_SCANCODE_ESCAPE:
+                     if (down) quit_ = true;
+                     break;
++                case SDL_SCANCODE_F12:
++                    if (down && !event.key.repeat && config_.toggle_render)
++                        config_.toggle_render();
++                    break;
+                 case SDL_SCANCODE_F11:
+                     if (down) toggle_fullscreen();
+                     break;
+@@ -429,6 +459,7 @@
+     }
+ 
+     PlatformConfig config_;
++    SDL_AudioDeviceID audio_device_ = 0;
+     SDL_Window* window_ = nullptr;
+     SDL_Renderer* renderer_ = nullptr;
+     SDL_Texture* texture_ = nullptr;

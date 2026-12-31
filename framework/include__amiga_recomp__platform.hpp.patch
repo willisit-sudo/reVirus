@@ -1,0 +1,31 @@
+--- a/include/amiga_recomp/platform.hpp
++++ b/include/amiga_recomp/platform.hpp
+@@ -7,6 +7,7 @@
+ // deterministic and testable without one.
+ #pragma once
+ 
++#include <functional>
+ #include <memory>
+ #include <string>
+ 
+@@ -24,6 +25,9 @@
+     // wide as it is tall on a 4:3 display; the framebuffer already holds two
+     // columns per lores pixel, so this corrects the remainder.
+     float pixel_aspect = 1.0667f;
++    // Optional per-port rendering at the aspect-fitted drawable size.
++    std::function<const Framebuffer&(const Framebuffer&, int, int)> render;
++    std::function<void()> toggle_render;
+ };
+ 
+ class Platform {
+@@ -32,6 +36,10 @@
+ 
+     // Show a frame. Called from the chipset's frame callback.
+     virtual void present(const Framebuffer& frame) = 0;
++
++    // Queue signed 16-bit stereo frames at 48 kHz. Headless backends may
++    // discard presentation samples while the chipset continues normally.
++    virtual void queue_audio(const s16* samples, std::size_t frames) {}
+ 
+     // Pump host events and update the chipset's input state. Returns false
+     // once the user has asked to quit.

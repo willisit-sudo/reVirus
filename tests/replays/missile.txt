@@ -1,0 +1,13 @@
+# Start, thrust and launch with M (Amiga raw key 0x37).
+100 key 0x40 1
+102 key 0x40 0
+200 mouse 0 0 1 0
+350 key 0x37 1
+420 key 0x37 0
+550 key 0x37 1
+620 key 0x37 0
+700 mouse 0 0 0 0
+750 key 0x37 1
+820 key 0x37 0
+950 key 0x37 1
+1020 key 0x37 0

@@ -1,0 +1,296 @@
+{
+  "late": {
+    "checkpoint_after_frame": 2400,
+    "cycles": 340013168,
+    "frames_rendered": 2400,
+    "audio_frames": 2300692,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "6d3abff1690560657d2ce8d45f808dfcef65e4e03533b8238dee3796d1b73819",
+      "cpu": "60c7fff9c8f8d0bc0a08f57bd1c83eb69c34c11660fcf164a1fe9194e2001ea6",
+      "chipset": "9b869dc6186773674bd3a771b39e310454087c23dbd91ab6e9cdbde346284329",
+      "ppm": "4da973aa8f39f7adfd4a46b11469a9b7de0662b7933f8c9d34155a5caa969f0e",
+      "wav": "12ef6d0c699e605c11d806dd8d88e153e02d723c6f3c1ba7156decfac2011c25"
+    }
+  },
+  "missile": {
+    "checkpoint_after_frame": 1300,
+    "cycles": 184187084,
+    "frames_rendered": 1300,
+    "audio_frames": 1246298,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "6afee1df149c9beccb5e8106326384a4cdb00984316e6fdc22e096edff1a3785",
+      "cpu": "b0b690ae83916937cdc49084baeed93f891e65b46de6637871b2838e72258291",
+      "chipset": "0cfb6b1614a82db49c96d099eeb8a53c5cf5f3566d8510273e07ff57c609a130",
+      "ppm": "65873e4b87e19af12f4fa18a1348f66a3ee6f3238900c3bad90446d1576f4cd7",
+      "wav": "46b6aec256ab5207317d923cfb56c0a8111f55ffc14bc6509820c7b59a1c4bce"
+    }
+  },
+  "demo": {
+    "checkpoint_after_frame": 6000,
+    "cycles": 959554244,
+    "frames_rendered": 6774,
+    "audio_frames": 6492806,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "37d0c57fd7761fe7847729ca7632cc18f175e303b2df00749069d111f1b82f97",
+      "cpu": "61cd4028ecefde4b46a611177490d64d1314439a8167763ac379415c7701574e",
+      "chipset": "7f8a9ac42a2a3d8e14b7abd31acdd2ed26306b56f03bd54f64c048996c7399c2",
+      "ppm": "f3ee47648d6ba080ffab59f9c5cc84d66a44ee6de07c5fa3edbe222e95021062",
+      "wav": "459b2a87929c02575fdd0826b33e7d2752f695213dfbf5396e364cc3ed03f52e"
+    }
+  },
+  "flight": {
+    "checkpoint_after_frame": 3000,
+    "cycles": 425178690,
+    "frames_rendered": 3001,
+    "audio_frames": 2876963,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "3eb7597c2332d14b821856c77d50f01f30b09ca40aa87e29ef803d3793256b3a",
+      "cpu": "562243409712b09a01082ad1df1f5b03646e8c498463c668a13800933761723f",
+      "chipset": "26fcc1576da3af6843e0b79142b6275527560088b3b8866a85e48ee08810bad6",
+      "ppm": "05dce9cbaf4bda1b19c3f668e6d2fe36fe5c6c3f532aa4ae24a7dae23ee81343",
+      "wav": "2edcdf83d2bb6e89589018f34ee8fa90b59337f60a635135b7e90e73dbc4f2e9"
+    }
+  },
+  "redefine": {
+    "checkpoint_after_frame": 1500,
+    "cycles": 212918420,
+    "frames_rendered": 1503,
+    "audio_frames": 1440708,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "4f980c7204446a04ebe11f6eafc5bde3727cd53adbe088643c7fbfe16fd1a1fb",
+      "cpu": "02bd7e173377a608ebef53a0cc158f6a5beafd33deaf7f51b18d000859f8b9b1",
+      "chipset": "79dbee6b2f3f234ff7ccd55f4dd1ac4f1137422e706c4029de0408a2846126f8",
+      "ppm": "5e8627d3a511b2c1a9196cc3bd5da22469aed9127181add63b8a6b77eca8c4ab",
+      "wav": "63e198772f8648a0724952f6b4432ecdcf50aa3c763f6439e589b8bd7c208d37"
+    }
+  },
+  "wave0": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966614,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "3dfad36e208d345e04e49a1e449783ff01049704b363e4c4ffabb3b7699d4756",
+      "cpu": "02bd7e173377a608ebef53a0cc158f6a5beafd33deaf7f51b18d000859f8b9b1",
+      "chipset": "e07a75e3e6a751a22200767840ece26590727f2cd48bce4ecbd0c8170432e366",
+      "ppm": "e661eb6c2c6d6806d6904db686e6b36f65f2702e487c19233d49e03a1019a649",
+      "wav": "e288285192777dbf4bc3b72d70222a4e26c0bbfef6879d68b0209ca76654bdf4"
+    }
+  },
+  "wave1": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966634,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "a25d73a0a93b285a5e92a8e4b0442fac9474db67456ada3ce4c1ffcda4f5a1b8",
+      "cpu": "d0d32cf29ac9a88a2f967468fb2aa0f66980e45b2f46ce588303961c4bfedcc8",
+      "chipset": "763067877a75d4fa227199438c8f4d2be22e66d94a357528f78c744aeec431fb",
+      "ppm": "f9d70a2dcee8fad0a67d2b3bc12b06b02aa899b7c7336885c77fd38e6fae5f73",
+      "wav": "790fa6ea669ba49c41b9ef1c7bf879c4ae5261bdfd32368dbc57c8579433eaa0"
+    }
+  },
+  "wave2": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966624,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "3e35d1c2888a65bec0f2862042e5a970ed7eb0da84bd96a764186fde00755db6",
+      "cpu": "919d10e704efcab00ea6ad1b45ddf1d7458e9b933e55a7f0ba6d6477f7df2ac8",
+      "chipset": "a20eac1ecda90a39c9fb4104a0ebb1ac1f499586b9165fcad7a39544f9ebac3a",
+      "ppm": "f6d0c4d1308c30131865be3c0c58a3ca2b360398efe51fcb9812e4e553ac335f",
+      "wav": "ef8d64ee342e5478805b8f9922a53c58ef3f6bc7d679b99dc771e4eac552548c"
+    }
+  },
+  "wave3": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966618,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "7630c5a9b6768468ce77ffe3bb40ecf4f577f8bb42f7cf485dd7aa0ac971d2a6",
+      "cpu": "d1314fdca1e9d15ad4495b892c9fbd569424f3c23df633f403c859a26a537689",
+      "chipset": "acfb04cec160d798261caf4157759ea93cf9854f431f254ac65069770d4598f8",
+      "ppm": "f46145b435358eb3967cb676516c0f6e89b5109493a0c3106c7aa61d728af7b9",
+      "wav": "305a66d1b812812c2f0ab5cfa0b400a2e33ff9719515651d2bac216be96d8f5f"
+    }
+  },
+  "wave4": {
+    "checkpoint_after_frame": 500,
+    "cycles": 238565908,
+    "frames_rendered": 1684,
+    "audio_frames": 1614251,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "e7a4da821cfbd3c6580033e1a443e4cd917323a8b122576cbcba0bf5315e676a",
+      "cpu": "d5f5a446a04e711266305a181abb0b27dd912620bc01d572d1421a8e2b1f4a8a",
+      "chipset": "db169d94b4d15c9daf48731d410b0fc27badbb9c95f42fc1a5f5e3ea60fce35a",
+      "ppm": "f3ee47648d6ba080ffab59f9c5cc84d66a44ee6de07c5fa3edbe222e95021062",
+      "wav": "10c0663fa0f7e9d2203787d67de21956dd4326891685fb258d0bd2dd7e8e84b6"
+    }
+  },
+  "wave5": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966620,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "83f2d9ced5e98373a71b8bf92e061acce65280c0a488ad43cc632bf94982fc27",
+      "cpu": "b959677427458bf345268b5e6d7f2779141db88cdd2781c9229896b1d969223d",
+      "chipset": "913320da56fcd9147d0a18233bdfd6e93e6c75431b4edf9fdf2fa331d6c9aa97",
+      "ppm": "8d45d993f55f280a3aa87a8b964707031534ed2e3dbfd692b52f146682a4a5f7",
+      "wav": "497a4cf890646b8054ef7c1a3d760b24b6b9fc30530a37bac25694a85f4d256c"
+    }
+  },
+  "wave6": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966614,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "669f41b15f0d6b837153ef3631818832141029e764d5120037c1598bc1493cfb",
+      "cpu": "f9d459377c4e9cf1008872f49be4c3b732b8be130569c16cceaf964d500bdb90",
+      "chipset": "f7bc0aace8f2e9d1e6922086fd7f4283c6085f7f5caed2ddac75ff7e54a24725",
+      "ppm": "063895a5c5670b7863dd41a633aa1a806cf0f596f7781f0fe565be63232b6a99",
+      "wav": "f5473c520e5804dff9f8ceecf778ef15bf1c99d2c5d77baef2aacccd3702495a"
+    }
+  },
+  "wave7": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966630,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "ae0445226cb88f87aad2510a0eaaea07397ae99d83001bae23f4020b8aa6d256",
+      "cpu": "007b0fd178affd668039f214bdb7d177e435adf66efe1e3fe95ff8bb82617653",
+      "chipset": "3a9bd073ef7057a7a3e835e91787a5013479535d5144b3ecdf37599399d2102b",
+      "ppm": "a83f9e7d2e1866e0355aea965054fd8b2430893c8742c18d2e4f121532240ebc",
+      "wav": "60b1528ae92f469b93b6d72e1d197f62cb3c43bc7d7814644609d9ff36f3b73f"
+    }
+  },
+  "wave8": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966630,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "9b39fb88d846800c9f505cbf310340ab805e309f5637b36bfa16506b0bb061ff",
+      "cpu": "007b0fd178affd668039f214bdb7d177e435adf66efe1e3fe95ff8bb82617653",
+      "chipset": "3a9bd073ef7057a7a3e835e91787a5013479535d5144b3ecdf37599399d2102b",
+      "ppm": "b83ec727867200ce9a4a763084434a4453f693e38df3a67ee2ad67c649a9d605",
+      "wav": "60b1528ae92f469b93b6d72e1d197f62cb3c43bc7d7814644609d9ff36f3b73f"
+    }
+  },
+  "wave9": {
+    "checkpoint_after_frame": 500,
+    "cycles": 237857672,
+    "frames_rendered": 1679,
+    "audio_frames": 1609459,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "af6afeaa9ea4284f7edac48b853f1177a965c343931cc434a24d7519758fc3b8",
+      "cpu": "d5f5a446a04e711266305a181abb0b27dd912620bc01d572d1421a8e2b1f4a8a",
+      "chipset": "9dc18bada4a5f2f93c9a11d9b76aba8c3a5017b9cc1baff4a53caf13d755413a",
+      "ppm": "f3ee47648d6ba080ffab59f9c5cc84d66a44ee6de07c5fa3edbe222e95021062",
+      "wav": "925840072f92e77733d3bbe51fcd6931a24846d86c98da1ccfc334361a47233b"
+    }
+  },
+  "wave10": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966626,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "799e395e1f1372e54240f87f93f025898cef22949e75f6ba7aa416df3294e537",
+      "cpu": "ed832cc40965b59f76f6e5209e66dbae77d2da6bfe5552029cab0f1abba34c0e",
+      "chipset": "dc5547763b4b97a24a1d8ddfd3663e187805c5d200f881062abb0a22f3b489a2",
+      "ppm": "678bb80dd8fad4e175d1e2f2d565c42df405c070d8c47489ae6092b7eba34b93",
+      "wav": "2bed972be53cc10e6c4e131b6f869407e39fea683b3f815e8d23c24e7b19bab0"
+    }
+  },
+  "wave11": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966626,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "308b5b1940ff1920744fd3beaa0c9e56a1d9218aa241dbf3cd025667c1e99817",
+      "cpu": "ed832cc40965b59f76f6e5209e66dbae77d2da6bfe5552029cab0f1abba34c0e",
+      "chipset": "dc5547763b4b97a24a1d8ddfd3663e187805c5d200f881062abb0a22f3b489a2",
+      "ppm": "76a95404d1a4eb4be2ba24d40431c58d0826d66545563db0b54e9d9bb151f98a",
+      "wav": "2bed972be53cc10e6c4e131b6f869407e39fea683b3f815e8d23c24e7b19bab0"
+    }
+  },
+  "wave12": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966626,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "4581cda112e23f012dbfc2ecc3c64dc684529d05810a61a82104dd39e75f7b6f",
+      "cpu": "ed832cc40965b59f76f6e5209e66dbae77d2da6bfe5552029cab0f1abba34c0e",
+      "chipset": "dc5547763b4b97a24a1d8ddfd3663e187805c5d200f881062abb0a22f3b489a2",
+      "ppm": "a6701ac62042fd7919764c4e5bd434a2d710909441c42676ffee36afb320e985",
+      "wav": "2bed972be53cc10e6c4e131b6f869407e39fea683b3f815e8d23c24e7b19bab0"
+    }
+  },
+  "wave13": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966626,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "65020cd341c51ea540fcde584ee2519db0eb15f634dc8843be5f993e5368596b",
+      "cpu": "ed832cc40965b59f76f6e5209e66dbae77d2da6bfe5552029cab0f1abba34c0e",
+      "chipset": "dc5547763b4b97a24a1d8ddfd3663e187805c5d200f881062abb0a22f3b489a2",
+      "ppm": "747e3697a75f541ef798276afc2677a11ba458374479ff7988b7e759806acad4",
+      "wav": "2bed972be53cc10e6c4e131b6f869407e39fea683b3f815e8d23c24e7b19bab0"
+    }
+  },
+  "wave14": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966626,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "08beb446f07ac1203a29566aef50e381f56b3699fb162639f1e5cb9ad8e3871b",
+      "cpu": "ed832cc40965b59f76f6e5209e66dbae77d2da6bfe5552029cab0f1abba34c0e",
+      "chipset": "dc5547763b4b97a24a1d8ddfd3663e187805c5d200f881062abb0a22f3b489a2",
+      "ppm": "a343460a0708746cd6beae786e0e1367c191ac1b4562c0d30ed5ffbfa3fb205d",
+      "wav": "2bed972be53cc10e6c4e131b6f869407e39fea683b3f815e8d23c24e7b19bab0"
+    }
+  },
+  "wave15": {
+    "checkpoint_after_frame": 500,
+    "cycles": 70966626,
+    "frames_rendered": 501,
+    "audio_frames": 480194,
+    "native_fallbacks": 0,
+    "sha256": {
+      "ram": "3dc136e71ebc0444a6a321cb38e072aa4785fcd05ebe5b1aad4f8a4df242644a",
+      "cpu": "ed832cc40965b59f76f6e5209e66dbae77d2da6bfe5552029cab0f1abba34c0e",
+      "chipset": "dc5547763b4b97a24a1d8ddfd3663e187805c5d200f881062abb0a22f3b489a2",
+      "ppm": "9dc326d751107e23925e880aa66be474795ec990db76496421cb6bf04e4453d6",
+      "wav": "2bed972be53cc10e6c4e131b6f869407e39fea683b3f815e8d23c24e7b19bab0"
+    }
+  }
+}

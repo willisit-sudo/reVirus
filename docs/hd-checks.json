@@ -1,0 +1,22 @@
+{
+  "wave0": {
+    "size": "1920x1125",
+    "hd_ppm": "ac6cbd736105a2e8d12b65f8d5ffa9d8059271bea865334ad5b1ded2ac9a43cc",
+    "reference_state_and_audio_match": true
+  },
+  "missile": {
+    "size": "1365x800",
+    "hd_ppm": "18f45a5f38bbc1c564f2569420d0c660f25151562ce76cdc8896623c26831b62",
+    "reference_state_and_audio_match": true
+  },
+  "late": {
+    "size": "1280x750",
+    "hd_ppm": "a9d040dd7189ada8a3159e568b31cedaea817f9733a20cbb2f00b228e2f81a7f",
+    "reference_state_and_audio_match": true
+  },
+  "flight": {
+    "size": "1024x600",
+    "hd_ppm": "ee1e344c19d06996e1c5cb4ecd2b78fa70c52fd5ab6e1fd5cecb8a055aabee38",
+    "reference_state_and_audio_match": true
+  }
+}
