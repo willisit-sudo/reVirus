@@ -9,9 +9,17 @@ You supply an 880 KiB Amiga disk image (ADF) or a ZIP containing one ADF. Tested
 
 The first setup verifies the recovered image, translates its 68000 code to C++, builds a native extension and saves it locally. No game disk, recovered image, translated source or prebuilt game core is included here. Keep your installed folder private.
 
-### Setup kits for Windows and Linux x86-64
+### Portable kits for Windows and Linux x86-64 (RC2)
 
-If you have a setup kit, extract it to a writable folder. The kit includes Godot and the recompiler source. **You still need Python 3.10+, CMake 3.20+ and a C++20 build toolchain**. On Windows use Visual Studio 2022 Build Tools with Desktop development with C++ and the Windows SDK. On Linux install a recent GCC or Clang and Make or Ninja.
+The portable kit includes Godot, arecomp and Zig. First setup works offline without Python, CMake or a system compiler. Extract the **entire** ZIP into a new writable folder. On Windows choose a short local path and open **Play.cmd**. On Linux run **sh Play.sh**. Both scripts are at the top level.
+
+Drop your ADF or single-ADF ZIP into Flight setup. The launcher verifies it and builds the native game core on this computer. Keep the launcher open while it works. The last 5% can take several minutes on the first run. The Play button becomes available when setup finishes. Use the same script next time. Start your OpenXR runtime before choosing VR.
+
+For failures see `godot/setup.log` and `godot/launcher.log`. Share only the original portable ZIP. A used folder contains your own game data and translated code.
+
+### Earlier developer kits (RC1)
+
+If you have an RC1 setup kit, extract it to a writable folder. The kit includes Godot and the recompiler source. **You still need Python 3.10+, CMake 3.20+ and a C++20 build toolchain**. On Windows use Visual Studio 2022 Build Tools with Desktop development with C++ and the Windows SDK. On Linux install a recent GCC or Clang and Make or Ninja.
 
 1. On Windows open `Setup.cmd`. On Linux run `sh Setup.sh` from the extracted folder.
 2. Select your disk and wait for compilation to finish. The setup window shows progress. You can also pass the disk path to the setup script.
@@ -21,7 +29,7 @@ If a build runs out of memory, set the environment variable `REVIRUS_JOBS` to `2
 
 ### Building from this repository
 
-A GitHub source download requires these extra steps before running Setup. Use a fresh checkout with LF line endings for the framework because patches verify file checksums.
+A GitHub source download requires the RC1 developer tools and these extra steps before running Setup. Use a fresh checkout with LF line endings for the framework because patches verify file checksums.
 
 1. Run `git -c core.autocrlf=false clone https://github.com/retro-foundry/amiga-recomp vendor/amiga-recomp` and then `git -C vendor/amiga-recomp -c core.autocrlf=false checkout 0f71e52134ba64fa74975b6bbe75b19830b225c4`. Setup patches this dedicated copy.
 2. Save [gdextension_interface.h](https://github.com/godotengine/godot/blob/4.5.1-stable/core/extension/gdextension_interface.h) in `vendor/godot/`.
@@ -111,3 +119,16 @@ The [Godot launcher](docs/godot.md) accepts QTX, Defjam/CCS and Shockwave/Axxess
 The recovered payload covers 0x1000 through 0x687ff, is 423,936 bytes, and has SHA-256 `e07760522ed227b021969567094113bb5ac0e489e131786b25fa2afd54767cc4`. Its first instruction jumps to 0x63ec8. A Kickstart ROM is not needed for recovery or this port's startup.
 
 The ADF, ROM, recovered game bytes, generated translations and build products live locally under ignored paths. Supply the matching game image when building.
+
+
+## Creating a portable kit
+
+Run a successful developer setup first to generate the verified instruction address table. The packager copies address metadata into the portable manifest. The player’s own disk supplies the instructions on first launch. Use the patched framework and matching Godot notices under vendor. Supply a clean Zig 0.17.1 distribution, Godot 4.5.1 and a generic arecomp executable for the target platform. For example, from the repository root on Linux run
+
+```sh
+python3 tools/portable.py Linux --godot godot/godot --arecomp work/compiler/bin/arecomp --zig /path/to/zig-folder --output reVirus-Linux.zip
+```
+
+For Windows use `Windows` and the corresponding x86-64 executables. The packager expects `vendor/godot/LICENSE.txt` and `vendor/godot/COPYRIGHT.txt` from the matching Godot source tree. Check the output in a fresh folder before distribution.
+
+To check a freshly extracted kit, open its godot directory in a terminal and run the bundled executable with `--headless --path . --script /absolute/path/to/tests/portable.gd -- /absolute/path/to/game.adf`. Follow with `--headless --path . -- --smoke` in a new process to test the resulting core.

@@ -1,5 +1,7 @@
 extends Control
 
+const LocalBuild=preload("res://local_build.gd")
+var builder:LocalBuild
 const Disk=preload("res://disk.gd")
 const Display=preload("res://display.gd")
 const MINT:=Color("83f5cb")
@@ -30,7 +32,7 @@ var custom_size:=Vector2i(1152,675)
 func _ready():
 	var args:=OS.get_cmdline_user_args()
 	verified=Disk.valid()
-	if verified and ("--play" in args or "--smoke" in args or "--vr" in args or "--look-test" in args):
+	if verified and not LocalBuild.needed() and ("--play" in args or "--smoke" in args or "--vr" in args or "--look-test" in args):
 		get_tree().change_scene_to_file.call_deferred("res://main.tscn")
 		return
 	desktop=Button.new()
@@ -123,6 +125,29 @@ func _ready():
 	select_device("--vr" in args or config.get_value("launch","vr",false))
 	update_disk("")
 	desktop.grab_focus()
+	if verified and LocalBuild.needed():
+		prepare_local.call_deferred()
+
+func _exit_tree():
+	if builder: builder.finish_threads()
+
+func prepare_local():
+	if builder or not LocalBuild.needed(): return
+	builder=LocalBuild.new()
+	play.disabled=true
+	disk_button.disabled=true
+	status.modulate=SOFT
+	var ok:=await builder.build(get_tree(),status)
+	builder=null
+	disk_button.disabled=false
+	if ok:
+		update_disk("")
+		if home.visible: play.grab_focus()
+	else:
+		play.disabled=true
+		status.modulate=Color("ffad82")
+		status.text="Setup failed. Check godot/setup.log and extract the full kit to a writable folder."
+		disk_button.text="Choose disk and retry…"
 
 func label(parent:Node,value:String,points:int,ink:=Color.WHITE)->Label:
 	var item:=Label.new()
@@ -206,7 +231,7 @@ func show_settings(open:bool):
 		if not save(): status.text="Could not save display settings."
 
 func update_disk(error:String):
-	play.disabled=not verified
+	play.disabled=not verified or LocalBuild.needed()
 	disk_button.text="Change disk…" if verified else "Choose Amiga disk…"
 	status.modulate=MINT if verified else SOFT
 	status.text="reVirus verified  ·  Ready to play" if verified else "Drop an ADF or ZIP here. QTX, Defjam/CCS and Shockwave/Axxess are supported."
@@ -215,12 +240,16 @@ func update_disk(error:String):
 		status.text=error+(" Keeping previous disk." if verified else "")
 
 func import_disk(path:String):
+	if builder: return
 	var error:=Disk.new().install(path)
 	verified=Disk.valid()
 	update_disk(error)
-	if verified and not error: play.grab_focus()
+	if verified and not error:
+		if LocalBuild.needed(): prepare_local()
+		else: play.grab_focus()
 
 func launch():
+	if builder or LocalBuild.needed(): return
 	verified=Disk.valid()
 	if not verified:
 		update_disk("Choose your ADF or ZIP to continue.")
